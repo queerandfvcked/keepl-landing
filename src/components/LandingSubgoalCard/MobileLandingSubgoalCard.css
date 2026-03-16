@@ -1,0 +1,255 @@
+/* Mobile Landing Subgoal Card - Mobile Version */
+.mobile-landing-subgoal-card {
+  display: none; /* Hidden by default, only visible on mobile */
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-surface, #22242B);
+  border-radius: 16px;
+  box-shadow: 0px -18.5166px 84.6317px rgba(0, 0, 0, 0.25), inset 0px -41.39px 105.98px 11.9813px rgba(0, 0, 0, 0.25);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.mobile-landing-subgoal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(to bottom, #36373D, #191B1E);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.mobile-landing-subgoal-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+}
+
+.mobile-landing-subgoal-card__top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-landing-subgoal-card__leading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+}
+
+.mobile-landing-subgoal-card__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-landing-subgoal-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-landing-subgoal-card__title {
+  margin: 0;
+  font-family: 'Inter';
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #F1F3F6;
+}
+
+.mobile-landing-subgoal-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-landing-subgoal-card__alternative {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--color-green-500);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: auto;
+  animation: mobile-landing-pulse-icon 2s ease-in-out infinite;
+}
+
+.mobile-landing-subgoal-card__alternative.clicked {
+  animation: none;
+}
+
+@keyframes mobile-landing-pulse-icon {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 0 rgba(47, 175, 122, 0.7));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(47, 175, 122, 0));
+  }
+}
+
+.mobile-landing-subgoal-card__alternative:hover {
+  background-color: rgba(52, 211, 153, 0.1);
+}
+
+.mobile-landing-subgoal-card__alternative--revert {
+  color: #9CA3AF;
+}
+
+.mobile-landing-subgoal-card__alternative--revert:hover {
+  background-color: rgba(156, 163, 175, 0.1);
+}
+
+.mobile-landing-subgoal-card__alternative svg {
+  flex-shrink: 0;
+}
+
+.mobile-landing-subgoal-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 40px;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.mobile-landing-subgoal-card__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.mobile-landing-subgoal-card__task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.mobile-landing-subgoal-card__task-checkbox {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.mobile-landing-subgoal-card__task-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.mobile-landing-subgoal-card__task-label {
+  font-family: 'Inter';
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #E4E6EB;
+}
+
+.mobile-landing-subgoal-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.mobile-landing-subgoal-card__progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-landing-subgoal-card__motivation {
+  font-family: 'Inter';
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #6E768D;
+  flex: 1;
+}
+
+.mobile-landing-subgoal-card__percent {
+  font-family: 'Inter';
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #F1F3F6;
+  flex-shrink: 0;
+}
+
+/* Show mobile version only on mobile devices */
+@media (max-width: 480px) {
+  .mobile-landing-subgoal-card {
+    display: flex;
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 380px) {
+  .mobile-landing-subgoal-card {
+    padding: 14px;
+    gap: 14px;
+  }
+  
+  .mobile-landing-subgoal-card__title {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  
+  .mobile-landing-subgoal-card__task-label {
+    font-size: 14px;
+    line-height: 19px;
+  }
+  
+  .mobile-landing-subgoal-card__alternative {
+    padding: 6px;
+  }
+  
+  .mobile-landing-subgoal-card__alternative svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .mobile-landing-subgoal-card__body {
+    padding-left: 32px;
+  }
+}

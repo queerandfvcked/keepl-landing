@@ -1,0 +1,94 @@
+/* Landing Phone Mockup */
+.landing-phone-mockup {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.landing-phone-mockup__container {
+  width: 100%;
+  max-width: 400px; /* Уменьшили с 512px */
+  aspect-ratio: 400 / 420; /* Пропорционально уменьшили */
+  position: relative;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background-clip: padding-box;
+  overflow: visible; /* Позволяем телефону выходить за пределы */
+}
+
+.landing-phone-mockup__container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(to bottom, #36373D, #191B1E);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.landing-phone-mockup__phone-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(15%); /* Опускаем телефон ниже чтобы он выходил за нижний край */
+  border-radius: 14px;
+  overflow: visible; /* Позволяем телефону выходить за пределы wrapper */
+}
+
+.landing-phone-mockup__phone-image {
+  width: 85%; /* Уменьшили телефон */
+  height: auto;
+  max-height: 120%; /* Позволяем выходить за пределы контейнера */
+  object-fit: contain;
+  filter: drop-shadow(-15px 15px 20px rgba(0, 0, 0, 0.3)); /* Тень влево и вниз */
+  transition: transform 0.3s ease, filter 0.3s ease;
+  will-change: transform, filter;
+}
+
+.landing-phone-mockup__phone-image:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(-20px 20px 30px rgba(0, 0, 0, 0.4)); /* Усиливаем тень при hover */
+}
+
+/* Responsive for tablet */
+@media (max-width: 768px) {
+  .landing-phone-mockup__container {
+    max-width: 320px;
+  }
+  
+  .landing-phone-mockup__phone-wrapper {
+    transform: translateY(18%); /* Опускаем телефон ниже на планшете */
+  }
+}
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+  .landing-phone-mockup__container {
+    max-width: 240px;
+  }
+  
+  .landing-phone-mockup__phone-wrapper {
+    transform: translateY(20%); /* Опускаем телефон еще ниже на мобильных */
+  }
+  
+  .landing-phone-mockup__phone-image:hover {
+    transform: scale(1.02); /* Меньший hover эффект на мобильных */
+  }
+}

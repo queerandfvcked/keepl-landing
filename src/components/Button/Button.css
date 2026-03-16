@@ -1,0 +1,282 @@
+.button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border: none;
+  border-radius: 36px;
+  background: transparent;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  font-weight: var(--font-weight-medium);
+  color:  var(--text-primary);
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  position: relative;
+  z-index: 2;
+}
+
+.button--variant-round {
+  width: 56px;
+  height: 56px;
+  padding: 16px;
+  border-radius: 50%;
+  gap: 0;
+}
+
+.button--variant-round.button--size-default,
+.button--variant-round.button--size-sm {
+  padding: 16px;
+}
+
+.button--variant-round .button__icon {
+  margin: 0;
+}
+
+.button--size-default {
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  padding: 16px 32px;
+  gap: 8px;
+}
+
+.button--size-sm {
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  padding: 8px 16px;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.button--variant-text {
+  padding: 16px 32px;
+  gap: 8px;
+  color: var(--text-primary);
+  background-color: transparent;
+}
+
+.button--variant-text .button__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.button--color-primary {
+  background-color: var(--action-primary);
+  color: var(--text-button-primary);
+}
+
+.button--color-neutral-dark {
+  background-color: var(--action-primary);
+  color: var(--text-button-primary);
+}
+
+.button--color-neutral-dark:hover,
+.button--color-neutral-dark:focus-visible {
+  background-color: var(--action-primary-hover);
+  color: var(--text-button-primary);
+}
+
+/* Mobile: Replace hover with active/pressed states for navigation buttons */
+@media (max-width: 767px) {
+  .button--color-neutral-dark:hover {
+    background-color: var(--action-primary); /* Remove hover effect on mobile */
+    color: var(--text-button-primary);
+  }
+  
+  .button--color-neutral-dark:active,
+  .button--color-neutral-dark:focus {
+    background-color: var(--action-primary-hover); /* Apply hover styles to active/pressed */
+    color: var(--text-button-primary);
+  }
+}
+
+.button--color-neutral {
+  background-color: var(--color-grey-800);
+  color: var(--text-inverse);
+}
+
+.button--color-neutral:hover,
+.button--color-neutral:focus-visible {
+  background-color: --action-primary-hover;
+  color: --text-inverse;
+}
+
+.button--color-primary-invert {
+  background-color: --action-primary-hover;
+  color: --text-inverse;
+}
+
+.button--color-primary-invert:hover,
+.button--color-primary-invert:focus-visible {
+  background: var(--color-grey-300);
+  color: var(--text-primary);
+}
+
+.button--color-primary:hover,
+.button--color-primary:focus-visible {
+  background-color: var(--action-primary-hover);
+  color: var(--text-button-primary);
+}
+
+.button--variant-text.button--color-primary:hover,
+.button--variant-text.button--color-primary:focus-visible {
+  color: var(--color-green-500);
+}
+
+.button--color-danger {
+  background-color: var(--color-red-500);
+  color: var(--text-white);
+}
+
+.button--color-danger:hover,
+.button--color-danger:focus-visible {
+  background-color: var(--color-red-700);
+}
+
+.button--variant-text.button--color-danger:hover,
+.button--variant-text.button--color-danger:focus-visible {
+  color: var(--color-red-700);
+}
+
+.button--variant-text.button--color-danger {
+  color: var(--color-red-500);
+}
+
+.button--variant-text.button--disabled {
+  color: var(--button-text-disabled);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-green-500);
+  outline-offset: 2px;
+}
+
+.button--color-green {
+  background-color: var(--action-secondary);
+  color: var(--text-button-secondary);
+}
+
+.button--color-green-500 {
+  background-color: var(--color-green-500);
+  color: var(--text-primary);
+}
+
+.button--color-green:hover,
+.button--color-green:focus-visible {
+  background-color: var(--action-secondary-hover);
+  color: var(--text-button-secondary);
+}
+
+.button--color-green-500:hover,
+.button--color-green-500:focus-visible {
+  background-color: var(--color-green-700);
+  color: var(--text-primary);
+}
+
+/* Mobile: Replace hover with active/pressed states for navigation buttons */
+@media (max-width: 767px) {
+  .button--color-green-500:hover {
+    background-color: var(--color-green-500); /* Remove hover effect on mobile */
+    color: var(--text-primary);
+  }
+  
+  .button--color-green-500:active,
+  .button--color-green-500:focus {
+    background-color: var(--color-green-700); /* Apply hover styles to active/pressed */
+    color: var(--text-primary);
+  }
+}
+
+.button--variant-round.button--color-green:hover,
+.button--variant-round.button--color-green:focus-visible {
+  background-color: var(--action-secondary-hover);
+}
+
+.button--variant-round.button--color-green-500:hover,
+.button--variant-round.button--color-green-500:focus-visible {
+  background-color: var(--color-green-700);
+}
+
+.button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button__icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Special case: green-500 round buttons should have grey-900 icons */
+.button--variant-round.button--color-green-500 .button__icon {
+  color: var(--color-grey-900);
+}
+
+.button--size-sm .button__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.button--disabled,
+.button--disabled:hover,
+.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+.button--color-primary.button--disabled,
+.button--color-primary.button--disabled:hover,
+.button--color-primary.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+}
+
+.button--color-neutral-dark.button--disabled,
+.button--color-neutral-dark.button--disabled:hover,
+.button--color-neutral-dark.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+}
+
+.button--color-green.button--disabled,
+.button--color-green.button--disabled:hover,
+.button--color-green.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+}
+
+.button--color-green-500.button--disabled,
+.button--color-green-500.button--disabled:hover,
+.button--color-green-500.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+}
+
+.button--color-danger.button--disabled,
+.button--color-danger.button--disabled:hover,
+.button--color-danger.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+}
+
+.button--color-neutral.button--disabled,
+.button--color-neutral.button--disabled:hover,
+.button--color-neutral.button--disabled:focus-visible {
+  background: var(--button-bg-disabled);
+  color: var(--button-text-disabled);
+}
+
+.button--variant-round.button--disabled {
+  padding: 16px;
+}

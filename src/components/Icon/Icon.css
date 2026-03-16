@@ -1,0 +1,65 @@
+.icon {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--icon-size, 24px);
+  height: var(--icon-size, 24px);
+  color: var(--icon-color, currentColor);
+  transition: color 150ms ease-in-out;
+  flex-shrink: 0;
+  min-width: var(--icon-size, 24px);
+  min-height: var(--icon-size, 24px);
+}
+
+.icon__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon__layer--hover {
+  opacity: 0;
+  transition: opacity 150ms ease-in-out;
+}
+
+.icon--with-hover:hover .icon__layer--hover,
+.icon--with-hover:focus-visible .icon__layer--hover {
+  opacity: 1;
+}
+
+.icon--with-hover:hover .icon__layer--base,
+.icon--with-hover:focus-visible .icon__layer--base {
+  opacity: 0;
+}
+
+.icon__layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.icon--with-hover:hover,
+.icon--with-hover:focus-visible {
+  color: var(--icon-hover-color, var(--icon-color, currentColor));
+}
+
+.icon--static,
+.icon--static:hover,
+.icon--static:focus-visible {
+  color: var(--icon-color, currentColor);
+}
+
+.icon--static:hover .icon__layer--base,
+.icon--static:focus-visible .icon__layer--base {
+  opacity: 1;
+}
+
+.icon--static:hover .icon__layer--hover,
+.icon--static:focus-visible .icon__layer--hover {
+  opacity: 0;
+}

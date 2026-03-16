@@ -1,0 +1,71 @@
+.app-progress {
+  --app-progress-track: var(--progress-track);
+  --app-progress-fill: var(--color-grey-800, var(--color-grey-800));
+  --app-progress-label: var(--color-grey-900, var(--text-primary));
+}
+
+.app-progress--primary {
+  --app-progress-fill: var(--color-grey-800, var(--color-grey-800));
+}
+
+.app-progress--grey {
+  --app-progress-fill: var(--color-grey-300, var(--color-grey-300));
+}
+
+.app-progress--green {
+  --app-progress-fill: var(--color-green-500, var(--color-green-500));
+}
+
+.app-progress--red {
+  --app-progress-fill: var(--color-red-700, var(--color-red-700));
+}
+
+.app-progress--yellow {
+  --app-progress-fill: var(--progress-warning);
+}
+
+.app-progress__track {
+  width: 100%;
+  background-color: var(--app-progress-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.app-progress__track--sm {
+  height: 6px;
+}
+
+.app-progress__track--md {
+  height: 8px;
+}
+
+.app-progress__track--lg {
+  height: 16px;
+}
+
+.app-progress__track--xl {
+  height: 24px;
+}
+
+.app-progress__progress {
+  height: 100%;
+}
+
+.app-progress__bar {
+  height: 100%;
+  background-color: var(--app-progress-fill);
+  transition: width 200ms ease;
+}
+
+.app-progress__bar--primary,
+.app-progress__bar--grey,
+.app-progress__bar--green,
+.app-progress__bar--red,
+.app-progress__bar--yellow {
+  background-color: var(--app-progress-fill);
+}
+
+.app-progress__label,
+.app-progress__label-text {
+  color: var(--app-progress-label);
+}

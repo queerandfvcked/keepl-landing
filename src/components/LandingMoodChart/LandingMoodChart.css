@@ -1,0 +1,73 @@
+/* Landing Mood Chart Component */
+.landing-mood-chart {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* aspect-ratio убран для лучшей адаптивности */
+}
+
+.landing-mood-chart__container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  min-height: 280px; /* Минимальная высота для мобильных */
+}
+
+/* Force chart to adapt to container width */
+.landing-mood-chart__container .recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.landing-mood-chart__container .recharts-surface {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.landing-mood-chart__dot {
+  transition: all 0.2s ease;
+}
+
+.landing-mood-chart__emoji-tick {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Grid lines styling */
+.landing-mood-chart__container .recharts-cartesian-grid-horizontal line,
+.landing-mood-chart__container .recharts-cartesian-grid-vertical line {
+  stroke: #25262A;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+/* Hide axis lines */
+.landing-mood-chart__container .recharts-xAxis .recharts-cartesian-axis-line,
+.landing-mood-chart__container .recharts-yAxis .recharts-cartesian-axis-line {
+  display: none;
+}
+
+/* Hide tick lines */
+.landing-mood-chart__container .recharts-xAxis .recharts-cartesian-axis-tick line,
+.landing-mood-chart__container .recharts-yAxis .recharts-cartesian-axis-tick line {
+  display: none;
+}
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+  .landing-mood-chart {
+    aspect-ratio: 16/12; /* Чуть более вытянутый для мобильных */
+  }
+  
+  .landing-mood-chart__container {
+    min-height: 240px; /* Уменьшаем минимальную высоту */
+  }
+  
+  .landing-mood-chart__container .recharts-xAxis .recharts-cartesian-axis-tick {
+    font-size: 12px;
+  }
+}
