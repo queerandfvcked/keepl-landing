@@ -7,7 +7,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from 'recharts'
-import StatusEmoji from '../../../components/StatusEmoji/StatusEmoji'
+import StatusEmoji from "../StatusEmoji/StatusEmoji";
 import './LandingMoodChart.css'
 
 const SCORE_TO_EMOJI = {

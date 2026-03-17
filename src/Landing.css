@@ -2529,11 +2529,38 @@ body.landing-page-active html {
   }
 }
 
-/* Gradient animation for background */
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #121417;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 .landing-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
   background: linear-gradient(135deg, #121417 0%, #1A1D23 50%, #121417 100%);
   background-size: 200% 200%;
   animation: gradientShift 15s ease infinite;
+  overflow-x: hidden;
 }
 
 @keyframes gradientShift {
@@ -2663,6 +2690,8 @@ body.landing-page-active html {
   right: 50%;
   margin-left: -50vw;
   margin-right: -50vw;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .landing-footer__content {

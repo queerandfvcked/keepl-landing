@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import Checkbox from '../../Checkbox/Checkbox'
-import Button from '../../Button/Button'
-import Progress from '../../Progress/Progress'
-import Icon from '../../Icon/Icon'
+import Checkbox from '../Checkbox/Checkbox'
+import Button from '../Button/Button'
+import Progress from '../Progress/Progress'
+import Icon from '../Icon/Icon'
 import './LandingSubgoalCard.css'
 
 function LandingSubgoalCard() {
@@ -75,7 +75,7 @@ function LandingSubgoalCard() {
           <Button
             label={isAlternative ? "Revert to original" : "Do lighter alternative"}
             size="sm"
-            color={isAlternative ? "blue" : "green"}
+            color={isAlternative ? "neutral" : "green"}
             onClick={handleAlternativeClick}
             className={`landing-subgoal-card__alternative-button ${isButtonClicked ? 'clicked' : ''}`}
           />

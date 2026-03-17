@@ -1,26 +1,29 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useDeviceDetection } from './utils/useDeviceDetection';
-import HeroIllustration from './components/HeroIllustration';
-import AddProgressModal from './components/AddProgressModal';
-import { LandingSubgoalCard, MobileLandingSubgoalCard } from './components/LandingSubgoalCard';
-import LandingMoodChart from './components/LandingMoodChart';
-import LandingProgressCards from './components/LandingProgressCards';
-import LandingPhotoCards from './components/LandingPhotoCards/LandingPhotoCards.jsx';
-import LandingPhoneMockup from './components/LandingPhoneMockup/LandingPhoneMockup.jsx';
-import './Landing.css';
+import React, { useEffect, useRef, useState } from 'react'
+import { useDeviceDetection } from './hooks/useDeviceDetection'
+import HeroIllustration from './components/HeroIllustration'
+import AddProgressModal from './components/AddProgressModal'
+import { LandingSubgoalCard, MobileLandingSubgoalCard } from './components/LandingSubgoalCard'
+import LandingMoodChart from './components/LandingMoodChart'
+import LandingProgressCards from './components/LandingProgressCards'
+import LandingPhotoCards from './components/LandingPhotoCards/LandingPhotoCards.jsx'
+import LandingPhoneMockup from './components/LandingPhoneMockup/LandingPhoneMockup.jsx'
+import './Landing.css'
 
 const LandingPage = () => {
   const [isMobile, setIsMobile] = useState(false)
   const observerRef = useRef(null)
   
+  // TODO: Replace with actual auth state management
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  
   const handleSignIn = () => {
-    // TODO: Replace with actual auth when backend is ready
-    alert('Coming soon! Sign in functionality will be available when the full app launches.')
+    // Placeholder for sign in functionality
+    console.log('Sign in clicked')
   }
   
   const handleGetStarted = () => {
-    // TODO: Replace with actual auth when backend is ready
-    alert('Coming soon! Registration will be available when the full app launches.')
+    // Placeholder for get started functionality
+    console.log('Get started clicked')
   }
 
   useEffect(() => {
@@ -111,7 +114,7 @@ const LandingPage = () => {
           </div>
           
           <button className="landing-header-button" onClick={handleSignIn}>
-            <span className="landing-header-button-text">Sign In</span>
+            <span className="landing-header-button-text">{isAuthenticated ? 'Go to App' : 'Sign In'}</span>
           </button>
         </div>
       </header>
@@ -134,7 +137,7 @@ const LandingPage = () => {
               </div>
             </div>
             <button className="landing-hero-button" onClick={handleGetStarted}>
-              <span className="landing-hero-button-text">Get Started</span>
+              <span className="landing-hero-button-text">{isAuthenticated ? 'Go to App' : 'Get Started'}</span>
             </button>
           </div>
         </section>

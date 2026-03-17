@@ -1,0 +1,26 @@
+.status-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--status-emoji-size, 63px);
+  height: var(--status-emoji-size, 63px);
+  border-radius: 50%;
+  background-color: transparent;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.status-emoji--placeholder:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.status-emoji img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.status-emoji--selected {
+  transform: scale(1.05);
+  border-radius: 50%;
+}
