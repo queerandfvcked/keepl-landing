@@ -1,33 +1,18 @@
 .checkbox {
-
   display: inline-flex;
-
   align-items: center;
-
   gap: 12px;
-
   cursor: pointer;
-
   user-select: none;
-
-  font-family: var(--font-family-base);
-
-  font-size: var(--font-size-body-3);
-
-  line-height: var(--line-height-body-3);
-
-  color: var(--text-primary);
-
+  font-family: 'Inter';
+  font-size: 16px;
+  line-height: 24px;
+  color: #F1F3F6;
 }
 
-
-
 .checkbox--disabled {
-
   cursor: default;
-
-  color: var(--text-disabled);
-
+  color: #6E768D;
 }
 
 
@@ -54,25 +39,25 @@
 
   align-items: center;
 
+  position: relative;
+
   width: 28px;
 
   height: 28px;
 
-  border: 1px solid var(--border-default);
+  border: 1px solid #454B5C;
 
   border-radius: 8px;
 
-  background-color: var(--bg-surface);
+  background-color: transparent;
 
   transition: background-color 150ms ease, border-color 150ms ease;
-
-  position: relative;
 
   --checkbox-check-width: 16px;
 
   --checkbox-check-height: 10px;
 
-  --checkbox-check-color: var(--bg-surface);
+  --checkbox-check-color: #121417;
 
   --checkbox-check-offset-x: 0;
 
@@ -155,21 +140,13 @@
 
 
 .checkbox__input:checked + .checkbox__box {
-
-  background-color: var(--color-grey-800);
-
-  border-color: var(--color-grey-800);
-
+  background-color: #2F323F;
+  border-color: #2F323F;
 }
 
-
-
 .checkbox__input:checked:disabled + .checkbox__box {
-
-  background-color: var(--color-green-700);
-
-  border-color: var(--color-green-700);
-
+  background-color: #2FAF7A;
+  border-color: #2FAF7A;
 }
 
 
@@ -191,51 +168,20 @@
 
 
 .checkbox__input:disabled + .checkbox__box {
-
-  background-color: var(--checkbox-disabled-bg);
-
-  border-color: var(--border-default);
-
-  --checkbox-check-color: var(--color-grey-200);
-
+  background-color: #454B5C;
+  border-color: #454B5C;
+  --checkbox-check-color: #8D97A8;
 }
-
-
-
-[data-theme="dark"] .checkbox__input:disabled + .checkbox__box {
-
-  background-color: var(--checkbox-disabled-bg-dark);
-
-}
-
-
 
 .checkbox__input:disabled:checked + .checkbox__box {
-
-  background-color: var(--checkbox-disabled-bg);
-
-  border-color: var(--border-default);
-
-  --checkbox-check-color: var(--color-grey-200);
-
+  background-color: #454B5C;
+  border-color: #454B5C;
+  --checkbox-check-color: #8D97A8;
 }
-
-
-
-.checkbox__input:disabled:checked + .checkbox__box::after {
-
-  opacity: 1;
-
-}
-
-
 
 .checkbox__input:focus-visible + .checkbox__box {
-
-  outline: 2px solid var(--color-green-500);
-
+  outline: 2px solid #72DCA4;
   outline-offset: 2px;
-
 }
 
 

@@ -199,23 +199,14 @@
 
 
 .button--color-neutral {
-
-  background-color: var(--color-grey-800);
-
-  color: var(--text-inverse);
-
+  background-color: transparent;
+  color: #E4E4E7;
 }
 
-
-
 .button--color-neutral:hover,
-
 .button--color-neutral:focus-visible {
-
-  background-color: --action-primary-hover;
-
-  color: --text-inverse;
-
+  background-color: transparent;
+  color: #6E768D;
 }
 
 
@@ -321,11 +312,8 @@
 
 
 .button--color-green {
-
-  background-color: var(--action-secondary);
-
-  color: var(--text-button-secondary);
-
+  background-color: #2FAF7A;
+  color: #22242B;
 }
 
 
@@ -344,9 +332,9 @@
 
 .button--color-green:focus-visible {
 
-  background-color: var(--action-secondary-hover);
+  background-color: #25A070;
 
-  color: var(--text-button-secondary);
+  color: #22242B;
 
 }
 

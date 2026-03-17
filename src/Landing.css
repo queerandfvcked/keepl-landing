@@ -1,4 +1,8 @@
 /* Landing Page - Complete Isolation from App Theme */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400&display=swap');
+
 .landing-page {
   /* Reset only problematic inherited styles */
   position: relative;
