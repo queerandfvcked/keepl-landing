@@ -2,8 +2,9 @@ import PropTypes from 'prop-types'
 import './StatusEmoji.css'
 
 const EMOJI_ASSETS = import.meta.glob('/assets/status-emojis/*.svg', {
+  query: '?url',
+  import: 'default',
   eager: true,
-  as: 'url',
 })
 
 const TYPE_SLUGS = {

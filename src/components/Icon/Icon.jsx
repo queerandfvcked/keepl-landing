@@ -2,7 +2,8 @@ import PropTypes from 'prop-types'
 import './Icon.css'
 
 const ICON_SVGS = import.meta.glob('/assets/icons/*/*.svg', {
-  as: 'raw',
+  query: '?raw',
+  import: 'default',
   eager: true,
 })
 
