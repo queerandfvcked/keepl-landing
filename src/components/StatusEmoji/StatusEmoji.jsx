@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types'
 import './StatusEmoji.css'
 
-const EMOJI_ASSETS = import.meta.glob('../../assets/status-emojis/*.svg', {
+const EMOJI_ASSETS = import.meta.glob('/assets/status-emojis/*.svg', {
   eager: true,
   as: 'url',
 })

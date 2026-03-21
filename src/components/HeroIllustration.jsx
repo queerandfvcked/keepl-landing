@@ -1,8 +1,7 @@
 import React from 'react'
 
-import homeImage from '../assets/home.png'
-
-import mockupImage from '../assets/mockup.png'
+import homeImage from '/assets/home.png'
+import mockupImage from '/assets/mockup.png'
 
 
 
