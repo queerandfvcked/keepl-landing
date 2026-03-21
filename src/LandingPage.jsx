@@ -2,13 +2,16 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useDeviceDetection } from './hooks/useDeviceDetection'
 import HeroIllustration from './components/HeroIllustration'
 import AddProgressModal from './components/AddProgressModal'
-import { LandingSubgoalCard, MobileLandingSubgoalCard } from './components/LandingSubgoalCard'
-import LandingMoodChart from './components/LandingMoodChart'
-import LandingProgressCards from './components/LandingProgressCards'
-import LandingPhotoCards from './components/LandingPhotoCards/LandingPhotoCards.jsx'
-import LandingPhoneMockup from './components/LandingPhoneMockup/LandingPhoneMockup.jsx'
-import Progress from './components/Progress/Progress'
+import LandingPhoneMockup from './components/LandingPhoneMockup/LandingPhoneMockup'
+import LandingMoodChart from './components/LandingMoodChart/LandingMoodChart'
+import LandingProgressCards from './components/LandingProgressCards/LandingProgressCards'
+import LandingPhotoCards from './components/LandingPhotoCards/LandingPhotoCards'
+import LandingSubgoalCard from './components/LandingSubgoalCard'
+import HeroIllustration from './components/HeroIllustration'
+import AddProgressModal from './components/AddProgressModal/AddProgressModal'
+import Button from './components/Button/Button'
 import FormModal from './components/Modal/FormModal'
+import VercelAnalytics from './components/VercelAnalytics'
 import './Landing.css'
 
 const LandingPage = () => {
@@ -487,6 +490,9 @@ const LandingPage = () => {
         showSuccessAnimation={emailSuccess}
         width={548}
       />
+
+      {/* Vercel Analytics */}
+      <VercelAnalytics />
     </div>
   )
 }
