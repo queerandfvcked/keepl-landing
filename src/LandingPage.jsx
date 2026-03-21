@@ -7,24 +7,12 @@ import LandingMoodChart from './components/LandingMoodChart'
 import LandingProgressCards from './components/LandingProgressCards'
 import LandingPhotoCards from './components/LandingPhotoCards/LandingPhotoCards.jsx'
 import LandingPhoneMockup from './components/LandingPhoneMockup/LandingPhoneMockup.jsx'
+import Progress from './components/Progress/Progress'
 import './Landing.css'
 
 const LandingPage = () => {
   const [isMobile, setIsMobile] = useState(false)
   const observerRef = useRef(null)
-  
-  // TODO: Replace with actual auth state management
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  
-  const handleSignIn = () => {
-    // Placeholder for sign in functionality
-    console.log('Sign in clicked')
-  }
-  
-  const handleGetStarted = () => {
-    // Placeholder for get started functionality
-    console.log('Get started clicked')
-  }
 
   useEffect(() => {
     const checkMobile = () => {
@@ -113,8 +101,8 @@ const LandingPage = () => {
             <span className="landing-logo-text">Keepl</span>
           </div>
           
-          <button className="landing-header-button" onClick={handleSignIn}>
-            <span className="landing-header-button-text">{isAuthenticated ? 'Go to App' : 'Sign In'}</span>
+          <button className="landing-header-button landing-header-button--disabled" disabled>
+            <span className="landing-header-button-text">Sign In Soon</span>
           </button>
         </div>
       </header>
@@ -136,9 +124,20 @@ const LandingPage = () => {
                 </p>
               </div>
             </div>
-            <button className="landing-hero-button" onClick={handleGetStarted}>
-              <span className="landing-hero-button-text">{isAuthenticated ? 'Go to App' : 'Get Started'}</span>
-            </button>
+            <div className="landing-hero-progress">
+              <div className="landing-hero-progress-text">
+                <h3>App Development Progress</h3>
+              </div>
+              <div className="landing-hero-progress-bar">
+                <Progress value={80} size="md" color="green" />
+                <div className="landing-hero-progress-footer">
+                  <span className="landing-hero-progress-motivation">
+                    Almost ready! We're putting final touches on the experience.
+                  </span>
+                  <span className="landing-hero-progress-percent">80%</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -343,9 +342,9 @@ const LandingPage = () => {
           <div className="landing-cta__content">
             <h2 className="landing-cta__title">Start where you are.</h2>
             <p className="landing-cta__subtitle">No pressure. No streak guilt. Just progress.</p>
-            <button className="landing-cta__button" onClick={handleGetStarted}>
-              <span>Start your first goal</span>
-            </button>
+            <div className="landing-cta__coming-soon">
+              <span>Coming Soon</span>
+            </div>
           </div>
         </section>
 
