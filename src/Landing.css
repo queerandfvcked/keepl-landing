@@ -3,6 +3,47 @@
 /* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400&display=swap');
 
+/* CSS Variables for Modal */
+:root {
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-body-4: 12px;
+  --font-size-body-3: 14px;
+  --font-size-body-2: 16px;
+  --line-height-body-4: 16px;
+  --line-height-body-3: 20px;
+  --line-height-body-2: 24px;
+  
+  --text-primary: #F1F3F6;
+  --text-secondary: #6E768D;
+  --text-placeholder: #6E768D;
+  --text-disabled: #6E768D;
+  
+  --bg-surface: #22242B;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-input: #2F323F;
+  --bg-hover: #3A3D4A;
+  
+  --border-primary: #3A3D4A;
+  
+  --color-green-500: #2FAF7A;
+  --color-grey-50: #2F323F;
+  --color-grey-100: #3A3D4A;
+  --color-grey-300: #3A3D4A;
+  --color-red-500: #EF4444;
+  --color-red-700: #DC2626;
+  
+  --icon-primary: #F1F3F6;
+  --icon-secondary: #6E768D;
+  
+  --accent-primary: #2FAF7A;
+  
+  /* Button disabled states */
+  --button-bg-disabled: #3A3D4A;
+  --button-text-disabled: #6E768D;
+}
+
 .landing-page {
   /* Reset only problematic inherited styles */
   position: relative;

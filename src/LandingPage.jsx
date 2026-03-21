@@ -8,11 +8,92 @@ import LandingProgressCards from './components/LandingProgressCards'
 import LandingPhotoCards from './components/LandingPhotoCards/LandingPhotoCards.jsx'
 import LandingPhoneMockup from './components/LandingPhoneMockup/LandingPhoneMockup.jsx'
 import Progress from './components/Progress/Progress'
+import FormModal from './components/Modal/FormModal'
 import './Landing.css'
 
 const LandingPage = () => {
   const [isMobile, setIsMobile] = useState(false)
   const observerRef = useRef(null)
+  const [isWaitlistModalOpen, setIsWaitlistModalOpen] = useState(false)
+  const [email, setEmail] = useState('')
+  const [emailError, setEmailError] = useState('')
+  const [emailSuccess, setEmailSuccess] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
+  
+  const validateEmail = (email) => {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    return emailRegex.test(email)
+  }
+  
+  const handleEmailChange = (e) => {
+    const value = e.target.value
+    setEmail(value)
+    
+    // Clear error and success when user starts typing
+    if (emailError || emailSuccess) {
+      setEmailError('')
+      setEmailSuccess(false)
+    }
+  }
+  
+  const handleNotifyMe = () => {
+    setIsWaitlistModalOpen(true)
+  }
+
+  const handleWaitlistSubmit = () => {
+    // Validate email
+    if (!email.trim()) {
+      setEmailError('Email is required')
+      return
+    }
+    
+    if (!validateEmail(email)) {
+      setEmailError('Please enter a valid email address')
+      return
+    }
+    
+    // Save email to localStorage (simulation of backend)
+    const savedEmails = JSON.parse(localStorage.getItem('waitlistEmails') || '[]')
+    if (!savedEmails.includes(email)) {
+      savedEmails.push(email)
+      localStorage.setItem('waitlistEmails', JSON.stringify(savedEmails))
+      console.log('Email saved to waitlist:', email)
+    }
+    
+    // Show success animation
+    setEmailSuccess(true)
+    
+    // Show modal success state immediately after animation starts
+    setTimeout(() => {
+      setIsSubmitted(true)
+    }, 500)
+  }
+
+  const handleWaitlistCancel = () => {
+    setIsWaitlistModalOpen(false)
+    setEmail('')
+    setEmailError('')
+    setEmailSuccess(false)
+    setIsSubmitted(false)
+  }
+
+  const handleModalClose = () => {
+    if (isSubmitted) {
+      // If successfully submitted, close modal
+      setIsWaitlistModalOpen(false)
+      setEmail('')
+      setEmailError('')
+      setEmailSuccess(false)
+      setIsSubmitted(false)
+    } else {
+      // If not submitted, just close
+      setIsWaitlistModalOpen(false)
+      setEmail('')
+      setEmailError('')
+      setEmailSuccess(false)
+      setIsSubmitted(false)
+    }
+  }
 
   useEffect(() => {
     const checkMobile = () => {
@@ -342,9 +423,9 @@ const LandingPage = () => {
           <div className="landing-cta__content">
             <h2 className="landing-cta__title">Start where you are.</h2>
             <p className="landing-cta__subtitle">No pressure. No streak guilt. Just progress.</p>
-            <div className="landing-cta__coming-soon">
-              <span>Coming Soon</span>
-            </div>
+            <button className="landing-cta__button" onClick={handleNotifyMe}>
+              <span>Notify me on launch</span>
+            </button>
           </div>
         </section>
 
@@ -376,6 +457,36 @@ const LandingPage = () => {
           </div>
         </footer>
       </main>
+
+      {/* Waitlist Modal */}
+      <FormModal
+        isOpen={isWaitlistModalOpen}
+        onClose={handleModalClose}
+        title={isSubmitted ? "You're on the list!" : "Join the Keepl Waitlist"}
+        subtitle={isSubmitted ? "Your email has been saved. We'll notify you when a spot opens up in the private alpha." : "We are currently in private alpha. Leave your email and we'll notify you when a spot opens up."}
+        inputs={isSubmitted ? [] : [
+          {
+            id: 'email',
+            type: 'email',
+            label: 'Email',
+            placeholder: 'Enter your email address',
+            value: email,
+            onChange: handleEmailChange,
+            required: true,
+            size: 'lg',
+            status: emailError ? 'error' : 'default',
+            hint: emailError || ''
+          }
+        ]}
+        submitLabel={isSubmitted ? "Close" : "Join"}
+        submitColor="green"
+        onSubmit={isSubmitted ? handleModalClose : handleWaitlistSubmit}
+        onCancel={isSubmitted ? handleModalClose : undefined}
+        showCancel={false}
+        submitDisabled={!isSubmitted && (!email.trim() || !!emailError)}
+        showSuccessAnimation={emailSuccess}
+        width={548}
+      />
     </div>
   )
 }
