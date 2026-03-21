@@ -1,5 +1,5 @@
 import React from 'react'
-import phoneImage from '/assets/16Pro-Mockup.png'
+import phoneImage from '../../assets/16Pro-Mockup.png'
 import './LandingPhoneMockup.css'
 
 const LandingPhoneMockup = () => {
